@@ -181,6 +181,26 @@ Dentro de `frontend`, `npm run build` gera os arquivos estáticos em `dist/`. Em
 
 ### 🌐 Aplicação Web
 
+As capturas mostram o portal rodando localmente com dados fictícios.
+
+#### Tela de login
+
+![Página de login do Portal de Matrículas com campos de usuário e senha](docs/capturas/login.png)
+
+#### Área do aluno
+
+![Painel do aluno com disciplinas ofertadas, vagas e matrículas obrigatórias e optativas](docs/capturas/aluno.png)
+
+#### Área do professor
+
+![Painel do professor com suas turmas e os alunos matriculados em cada disciplina](docs/capturas/professor.png)
+
+#### Área da secretaria
+
+![Painel da secretaria com cadastros acadêmicos, disciplinas e oferta semestral](docs/capturas/secretaria.png)
+
+### Roteiro de apresentação
+
 1. Entre como secretaria. Cadastre um curso, um professor, três alunos e duas disciplinas. Associe as duas ao mesmo professor.
 2. Crie um semestre com início no passado e fim no futuro. Inclua as duas disciplinas.
 3. Entre em cada conta de aluno e matricule os três na primeira disciplina. Matricule apenas um na segunda. Teste cancelar e refazer uma inscrição.
