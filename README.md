@@ -1,4 +1,4 @@
-# 🎓 Sistema de Matrículas
+# <img src="frontend/public/marca.png" width="40" alt=""> Sistema de Matrículas
 
 > [!NOTE]
 > Portal acadêmico para planejar as ofertas do semestre, gerenciar matrículas e acompanhar as turmas.
@@ -197,7 +197,11 @@ As capturas mostram o portal rodando localmente com dados fictícios.
 
 #### Área da secretaria
 
-![Painel da secretaria com cadastros acadêmicos, disciplinas e oferta semestral](docs/capturas/secretaria.png)
+![Painel da secretaria com navegação por cadastro, busca de pessoas e formulário](docs/capturas/secretaria.png)
+
+#### Gestão de semestres
+
+![Gestão de semestres com período de matrículas, disciplinas ofertadas e formulário](docs/capturas/semestres.png)
 
 ### Roteiro de apresentação
 
