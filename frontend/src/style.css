@@ -66,7 +66,7 @@ input::placeholder { color: #696773; }
   padding: 0 .22rem .3rem 0;
 }
 .simbolo span { position: absolute; font-size: 1.35rem; bottom: .25rem; right: .29rem; color: #ffd1d5; }
-.assinatura strong { display: block; font-size: 1.42rem; line-height: 1; letter-spacing: -.065em; font-weight: 850; }
+.assinatura strong { display: block; font-size: 1.42rem; line-height: 1; letter-spacing: -.035em; font-weight: 850; }
 .assinatura small, .conta small { display: block; margin-top: .22rem; color: var(--suave); }
 .conta { text-align: right; }
 .conta strong { display: block; overflow-wrap: anywhere; }

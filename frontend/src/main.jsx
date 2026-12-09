@@ -58,8 +58,8 @@ const etiquetas = { usuarios: 'Pessoas', cursos: 'Cursos', disciplinas: 'Discipl
 
 function Marca({ clara = false }) {
   return <div className={'marca' + (clara ? ' marca-clara' : '')}>
-    <span className="simbolo" aria-hidden="true">m<span>.</span></span>
-    <span className="assinatura"><strong>matrículas</strong><small>Portal acadêmico</small></span>
+    <span className="simbolo" aria-hidden="true">U<span>.</span></span>
+    <span className="assinatura"><strong>UFTRASH</strong><small>Portal de Matrículas</small></span>
   </div>
 }
 

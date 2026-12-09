@@ -1,4 +1,4 @@
-# <img src="frontend/public/marca.png" width="40" alt=""> Sistema de Matrículas
+# <img src="frontend/public/marca.png" width="40" alt=""> UFTRASH · Sistema de Matrículas
 
 > [!NOTE]
 > Portal acadêmico para planejar as ofertas do semestre, gerenciar matrículas e acompanhar as turmas.
@@ -44,7 +44,7 @@ Protótipo acadêmico funcional. Os builds de front-end e back-end passaram, e o
 
 ## 📝 Sobre o Projeto
 
-O Sistema de Matrículas foi desenvolvido para o Laboratório 03 da disciplina de Desenvolvimento e Integração de Aplicações Web. A secretaria organiza o currículo do semestre, os alunos escolhem disciplinas dentro do calendário e os professores consultam os inscritos em suas turmas. O protótipo simula a atualização da cobrança quando as inscrições mudam.
+O portal UFTRASH foi desenvolvido para o Laboratório 03 da disciplina de Desenvolvimento e Integração de Aplicações Web. A secretaria organiza o currículo do semestre, os alunos escolhem disciplinas dentro do calendário e os professores consultam os inscritos em suas turmas. O protótipo simula a atualização da cobrança quando as inscrições mudam.
 
 ---
 
@@ -185,7 +185,7 @@ As capturas mostram o portal rodando localmente com dados fictícios.
 
 #### Tela de login
 
-![Página de login do Portal de Matrículas com campos de usuário e senha](docs/capturas/login.png)
+![Página de login do UFTRASH com campos de usuário e senha](docs/capturas/login.png)
 
 #### Área do aluno
 
@@ -237,7 +237,7 @@ As capturas mostram o portal rodando localmente com dados fictícios.
 
 | Projeto | GitHub |
 | --- | --- |
-| Sistema de Matrículas | [LukasGom3s](https://github.com/LukasGom3s) |
+| UFTRASH | [LukasGom3s](https://github.com/LukasGom3s) |
 
 ---
 
