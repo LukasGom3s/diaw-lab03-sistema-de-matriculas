@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor Usuário as Usuario
+actor Secretaria
+actor Aluno
+actor Professor
+actor Cobrança
+Usuario <|-- Secretaria
+Usuario <|-- Aluno
+Usuario <|-- Professor
+rectangle "Sistema de Matrículas" {
+  usecase "Entrar" as Login
+  usecase "Manter cadastros" as Cadastro
+  usecase "Gerar currículo semestral" as Curriculo
+  usecase "Realizar matrícula" as Matricula
+  usecase "Cancelar matrícula" as Cancelar
+  usecase "Consultar inscritos" as Turma
+  usecase "Notificar cobranças" as Notificar
+}
+Usuario -- Login
+Secretaria -- Cadastro
+Secretaria -- Curriculo
+Aluno -- Matricula
+Aluno -- Cancelar
+Professor -- Turma
+Matricula ..> Notificar : <<include>>
+Cobrança -- Notificar
+@enduml

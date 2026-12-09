@@ -1,0 +1,32 @@
+@startuml
+class Usuario {
+  usuario: String
+  senha: String
+}
+class Secretaria
+class Professor
+class Aluno
+class Curso {
+  nome: String
+  creditos: int
+}
+class Disciplina {
+  nome: String
+}
+class Semestre {
+  inicio: Instant
+  fim: Instant
+}
+class Matricula {
+  tipo: Tipo
+}
+Usuario <|-- Secretaria
+Usuario <|-- Professor
+Usuario <|-- Aluno
+Curso "1" -- "*" Disciplina
+Professor "1" -- "*" Disciplina
+Semestre "*" -- "*" Disciplina
+Aluno "1" -- "*" Matricula
+Disciplina "1" -- "*" Matricula
+Semestre "1" -- "*" Matricula
+@enduml
