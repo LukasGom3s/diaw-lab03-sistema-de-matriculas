@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+left to right direction
+actor Usuário as Usuario
+actor Secretaria
+actor Aluno
+actor Professor
+actor "Simulador de cobrança" as Cobranca
+Usuario <|-- Secretaria
+Usuario <|-- Aluno
+Usuario <|-- Professor
+rectangle "Portal de Matrículas" {
+  usecase "Autenticar e iniciar sessão" as Login
+  usecase "Manter alunos, professores,\ncursos e disciplinas" as Cadastro
+  usecase "Definir ofertas e período" as Periodo
+  usecase "Encerrar período" as Encerrar
+  usecase "Classificar ofertas pelo mínimo de inscritos" as Classificar
+  usecase "Consultar oferta e matrículas" as Consultar
+  usecase "Matricular em disciplina" as Matricular
+  usecase "Cancelar inscrição" as Cancelar
+  usecase "Validar período" as Prazo
+  usecase "Validar cotas, vagas e duplicidade" as Limites
+  usecase "Consultar inscritos nas próprias turmas" as Turma
+  usecase "Atualizar cobrança do aluno" as Notificar
+  usecase "Cancelar inscrições de ofertas inviáveis" as Remover
+}
+Usuario -- Login
+Secretaria -- Cadastro
+Secretaria -- Periodo
+Secretaria -- Encerrar
+Aluno -- Consultar
+Aluno -- Matricular
+Aluno -- Cancelar
+Professor -- Turma
+Cobranca -- Notificar
+Matricular ..> Prazo : <<include>>
+Matricular ..> Limites : <<include>>
+Cancelar ..> Prazo : <<include>>
+Matricular ..> Notificar : <<include>>
+Cancelar ..> Notificar : <<include>>
+Encerrar ..> Classificar : <<include>>
+Remover ..> Encerrar : <<extend>>
+Remover ..> Notificar : <<include>>
+@enduml
