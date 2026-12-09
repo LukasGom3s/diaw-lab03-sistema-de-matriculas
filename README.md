@@ -1,19 +1,54 @@
-# Sistema de Matrículas
+# 🎓 Sistema de Matrículas
+
+> [!NOTE]
+> Portal acadêmico para planejar as ofertas do semestre, gerenciar matrículas e acompanhar as turmas.
 
 **DIAW · Laboratório 03 · Engenharia de Software · PUC Minas**
 
-Portal acadêmico para planejar o semestre, realizar matrículas e acompanhar as turmas. A secretaria mantém o catálogo, o aluno gerencia suas inscrições e o professor consulta os inscritos em suas disciplinas.
+---
 
-## Sumário
+## 🚧 Status do Projeto
 
-- [Objetivo e funcionalidades](#objetivo-e-funcionalidades)
-- [Histórias de usuário](#histórias-de-usuário)
-- [Modelagem](#modelagem)
-- [Tecnologias](#tecnologias)
-- [Instalação e execução](#instalação-e-execução)
-- [Roteiro de apresentação](#roteiro-de-apresentação)
+Protótipo acadêmico funcional. Os builds de front-end e back-end passaram, e os fluxos principais foram verificados com MongoDB local.
 
-## Objetivo e funcionalidades
+---
+
+## 📚 Índice
+
+- [Status do Projeto](#-status-do-projeto)
+- [Links Úteis](#-links-úteis)
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Funcionalidades Principais](#-funcionalidades-principais)
+  - [Histórias de usuário](#histórias-de-usuário)
+- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Arquitetura](#-arquitetura)
+- [Instalação e Execução](#-instalação-e-execução)
+- [Deploy](#-deploy)
+- [Estrutura de Pastas](#-estrutura-de-pastas)
+- [Demonstração](#-demonstração)
+- [Testes](#-testes)
+- [Documentações utilizadas](#-documentações-utilizadas)
+- [Autores](#-autores)
+- [Contribuição](#-contribuição)
+- [Agradecimentos](#-agradecimentos)
+
+---
+
+## 🔗 Links Úteis
+
+- [Execução local](#-instalação-e-execução)
+- [Modelo de classes e arquitetura](docs/v2/modelagem.md)
+- [Roteiro de demonstração](#-demonstração)
+
+---
+
+## 📝 Sobre o Projeto
+
+O Sistema de Matrículas foi desenvolvido para o Laboratório 03 da disciplina de Desenvolvimento e Integração de Aplicações Web. A secretaria organiza o currículo do semestre, os alunos escolhem disciplinas dentro do calendário e os professores consultam os inscritos em suas turmas. O protótipo simula a atualização da cobrança quando as inscrições mudam.
+
+---
+
+## ✨ Funcionalidades Principais
 
 - **Secretaria** cadastra e atualiza alunos, professores, cursos com créditos e disciplinas. Escolhe as disciplinas ofertadas e as datas de matrícula de cada semestre.
 - **Aluno** consulta a oferta e pode se inscrever em até quatro disciplinas obrigatórias e duas optativas. Pode cancelar as próprias inscrições durante o período.
@@ -21,7 +56,7 @@ Portal acadêmico para planejar o semestre, realizar matrículas e acompanhar as
 - **Sistema** impede duplicidades e matrículas acima de 60 alunos por oferta. O sistema verifica a cada 30 segundos se há prazos vencidos. A secretaria também pode encerrar o período imediatamente após o prazo. O encerramento ativa as ofertas com três ou mais inscritos e cancela as demais, removendo suas inscrições.
 - **Cobrança** recebe no simulador um retrato das inscrições do aluno a cada alteração, inclusive quando uma oferta é cancelada. O retrato fica disponível para conferência no painel da secretaria. Cada optativa é tratada como uma inscrição efetiva dentro de sua cota.
 
-## Histórias de usuário
+### Histórias de usuário
 
 | Perfil | História | Critério de aceitação |
 | --- | --- | --- |
@@ -34,24 +69,65 @@ Portal acadêmico para planejar o semestre, realizar matrículas e acompanhar as
 | Secretaria | Como integrante da secretaria, quero encerrar o período para confirmar as turmas. | Após o prazo, três inscritos ativam a oferta. Abaixo desse mínimo, a oferta e suas inscrições são canceladas. |
 | Cobrança | Como sistema de cobranças, quero receber as inscrições de cada aluno para calcular o semestre. | O simulador registra o conjunto atualizado de inscrições por aluno e semestre, inclusive após cancelamentos. |
 
-## Modelagem
+---
 
-- [Caso de uso, versão inicial](docs/v1/casos-de-uso.svg) · [fonte PlantUML](docs/v1/casos-de-uso.puml)
-- [Classes, versão inicial](docs/v1/classes.svg) · [fonte PlantUML](docs/v1/classes.puml)
-- [Caso de uso, versão implementada](docs/v2/casos-de-uso.svg) · [fonte PlantUML](docs/v2/casos-de-uso.puml)
-- [Classes, versão implementada e arquitetura](docs/v2/modelagem.md)
+## 🛠 Tecnologias Utilizadas
 
-A versão inicial representa os elementos do domínio. A versão implementada explicita a oferta por semestre, as cotas por aluno e semestre, o encerramento automático ou pela secretaria e a persistência da notificação simulada. Os diagramas podem ser abertos diretamente no GitHub.
+### 💻 Front-end
 
-## Tecnologias
+- **Interface** com React 19.1.1, JavaScript e CSS.
+- **Build e servidor de desenvolvimento** com Vite 7.1.12.
 
-Java 25, Maven, [Spring Boot 4.0.10](https://spring.io/blog/2026/11/20/spring-boot-4-0-10-available-now/), Spring Security, MongoDB Atlas, React e Vite. As senhas ficam protegidas com BCrypt e a API usa sessão e proteção CSRF.
+### 🖥️ Back-end
 
-## Instalação e execução
+- **Linguagem e build** com Java 25 e Maven.
+- **API REST** com Spring Boot 4.0.10 e Spring MVC.
+- **Autenticação** com Spring Security, sessões, BCrypt e proteção CSRF.
+- **Persistência** com Spring Data MongoDB e suporte ao MongoDB Atlas.
 
-Pré-requisitos: JDK 25, Maven, Node.js 22.12+ e um banco MongoDB Atlas. No Atlas, crie um usuário de banco com acesso de leitura e escrita à base usada pelo laboratório e autorize o IP da máquina na lista de acesso. Na URI, inclua o nome da base no caminho, por exemplo `/matriculas`.
+---
 
-Em um terminal PowerShell, configure a URI e uma senha inicial para o usuário `secretaria`. A senha é usada na criação da conta e deve ter ao menos oito caracteres.
+## 🏗 Arquitetura
+
+A interface React acessa a API Spring por meio do proxy do Vite. O Spring Security autentica os usuários e autoriza cada rota conforme o perfil. O registro acadêmico usa controle de versão para impedir que alterações simultâneas sobrescrevam vagas ou ultrapassem cotas. A matrícula e o registro de cobrança simulada são persistidos na mesma gravação.
+
+### Diagramas
+
+| Modelo | Versão inicial | Versão implementada |
+| --- | --- | --- |
+| Casos de uso | [Diagrama](docs/v1/casos-de-uso.svg) · [fonte PlantUML](docs/v1/casos-de-uso.puml) | [Diagrama](docs/v2/casos-de-uso.svg) · [fonte PlantUML](docs/v2/casos-de-uso.puml) |
+| Classes | [Diagrama](docs/v1/classes.svg) · [fonte PlantUML](docs/v1/classes.puml) | [Diagrama de classes e arquitetura](docs/v2/modelagem.md) |
+
+A versão implementada detalha as ofertas por semestre, as cotas de matrícula, o encerramento de períodos e o registro de cobrança.
+
+---
+
+## 🔧 Instalação e Execução
+
+### Pré-requisitos
+
+- JDK 25 e Apache Maven.
+- Node.js 22.12 ou superior, com npm.
+- MongoDB Atlas ou uma instância local de MongoDB.
+
+### 🔑 Variáveis de Ambiente
+
+| Variável | Uso |
+| --- | --- |
+| `MONGODB_URI` | URI de conexão com o nome da base no caminho, como `/matriculas`. O padrão local é `mongodb://localhost:27017/matriculas`. |
+| `SECRETARIA_PASSWORD` | Senha inicial do usuário `secretaria`, com pelo menos oito caracteres. Usada na criação da conta. |
+
+Para usar o Atlas, crie um usuário de banco com acesso de leitura e escrita à base e autorize o IP da máquina na lista de acesso do cluster.
+
+### 📦 Instalação de Dependências
+
+Em um terminal na raiz do projeto, rode `npm ci` dentro de `frontend`. O Maven baixa as dependências do back-end ao executar o projeto.
+
+### ⚡ Como Executar a Aplicação
+
+#### Terminal 1 · Back-end (Spring Boot)
+
+Em PowerShell, a partir da raiz:
 
 ```powershell
 $env:MONGODB_URI = Read-Host 'URI do MongoDB Atlas'
@@ -60,23 +136,50 @@ cd backend
 mvn spring-boot:run
 ```
 
-Para executar com um MongoDB local, mantenha `MONGODB_URI` sem valor. O padrão é `mongodb://localhost:27017/matriculas`.
+Para usar o MongoDB local, deixe `MONGODB_URI` sem valor.
 
-Em outro terminal, a partir da raiz do projeto:
+#### Terminal 2 · Front-end (React e Vite)
+
+Em outro terminal na raiz:
 
 ```powershell
 cd frontend
-npm ci
 npm run dev
 ```
 
-Abra [http://localhost:5173](http://localhost:5173). Entre como `secretaria` e use a senha definida na inicialização. Cadastre os outros usuários pelo painel.
+Acesse [http://localhost:5173](http://localhost:5173) e entre como `secretaria` com a senha configurada. O proxy do Vite encaminha `/api` ao back-end na porta 8080.
 
-### Build
+---
 
-A partir de cada pasta, execute `mvn verify` em `backend` e `npm run build` em `frontend`. O proxy de desenvolvimento encaminha `/api` para a porta 8080 do Spring Boot.
+## 🚀 Deploy
 
-## Roteiro de apresentação
+Dentro de `backend`, `mvn verify` gera o executável `target/matriculas-1.0.0.jar`. Execute-o com `java -jar target/matriculas-1.0.0.jar` e as mesmas variáveis de ambiente da execução local.
+
+Dentro de `frontend`, `npm run build` gera os arquivos estáticos em `dist/`. Em uma hospedagem, configure o servidor web para servir essa pasta e encaminhar `/api` ao Spring Boot no mesmo domínio.
+
+---
+
+## 📂 Estrutura de Pastas
+
+```text
+.
+├── backend/
+│   ├── pom.xml
+│   └── src/main/            # API, regras de matrícula e configuração
+├── docs/
+│   ├── v1/                 # Modelagem inicial
+│   └── v2/                 # Modelagem implementada e arquitetura
+├── frontend/
+│   ├── src/                # Interface React e estilos
+│   └── vite.config.js      # Proxy da API
+└── README.md
+```
+
+---
+
+## 🎥 Demonstração
+
+### 🌐 Aplicação Web
 
 1. Entre como secretaria. Cadastre um curso, um professor, três alunos e duas disciplinas. Associe as duas ao mesmo professor.
 2. Crie um semestre com início no passado e fim no futuro. Inclua as duas disciplinas.
@@ -85,6 +188,41 @@ A partir de cada pasta, execute `mvn verify` em `backend` e `npm run build` em `
 5. Volte à secretaria, ajuste o fim do mesmo semestre para o passado e encerre o período, se o sistema ainda estiver processando o encerramento. Confira uma oferta ativa, uma cancelada e a atualização na cobrança simulada.
 6. Volte ao painel de aluno e confira o bloqueio de novas inscrições e a remoção da matrícula cancelada pelo encerramento.
 
-## Referência
+---
 
-Estrutura adaptada do [template de README da disciplina](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md).
+## 🧪 Testes
+
+| Verificação | Resultado |
+| --- | --- |
+| `mvn verify` no back-end | Build concluído com Java 25. |
+| `npm run build` no front-end | Build de produção concluído. |
+| Integração da API com MongoDB local | Login válido e inválido, acesso por perfil, cadastro de currículo, cotas, duplicidade, cancelamento, consulta de turmas, encerramento e atualização da cobrança simulada. |
+
+---
+
+## 🔗 Documentações utilizadas
+
+- [React](https://react.dev/reference/react)
+- [Vite](https://vite.dev/config/)
+- [Spring Boot 4.0](https://docs.spring.io/spring-boot/4.0/)
+- [MongoDB Atlas](https://www.mongodb.com/docs/atlas/)
+
+---
+
+## 👥 Autores
+
+| Projeto | GitHub |
+| --- | --- |
+| Sistema de Matrículas | [LukasGom3s](https://github.com/LukasGom3s) |
+
+---
+
+## 🤝 Contribuição
+
+Colaboradores com acesso ao repositório podem criar uma branch, verificar os builds e abrir um pull request com a descrição da alteração. Atualize os diagramas junto com mudanças nas regras de matrícula ou na arquitetura.
+
+---
+
+## 🙏 Agradecimentos
+
+Ao professor João Paulo Aramuni pelo [modelo de README da disciplina](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md).
